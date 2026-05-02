@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fashion Store</title>
+<style>
+body{margin:0;font-family:'Segoe UI',sans-serif;background:#a8cbc0}
+header{background:#c8b2b2;color:#752626;padding:10px;display:flex;justify-content:space-between;align-items:center}
+header input{padding:5px;width:200px}
+.hero{background:url('https://images.unsplash.com/photo-1521335629791-ce4aec67dd53')no-repeat center/cover;height:250px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px}
+.product{background:#fbdd71;padding:10px;border-radius:8px;text-align:center}
+.product img{width:100%;border-radius:8px}
+.price{color:green;font-weight:bold}
+button{background:black;color:gold;padding:5px;border:none;cursor:pointer;margin:2px;width:90%}
+section{background:#f8c9c9;margin:10px;padding:10px;border-radius:8px}
+h2{text-align:center;margin:5px}
+ul{padding:0;list-style:none}
+li{padding:5px;border-bottom:1px solid gray;font-size:14px}
+footer{background:#5f8dab;color:#9d4a3e;text-align:center;padding:5px;font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🛍 Fashion Hub</h1>
+  <input type="text" id="search" placeholder="Search...">
+</header>
+
+<div class="hero">Fashion Store</div>
+
+<section class="products">
+  <div class="product"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b"><h3>Stylish T-Shirt</h3><p class="price">₹499</p><button onclick="addToCart('Stylish T-Shirt',499)">Cart</button><button onclick="addToFavorites('Stylish T-Shirt',499)">Fav</button><button onclick="orderItem('Stylish T-Shirt',499)">Order</button></div>
+  <div class="product"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c"><h3>Elegant Dress</h3><p class="price">₹999</p><button onclick="addToCart('Elegant Dress',999)">Cart</button><button onclick="addToFavorites('Elegant Dress',999)">Fav</button><button onclick="orderItem('Elegant Dress',999)">Order</button></div>
+  <div class="product"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246"><h3>Denim Jeans</h3><p class="price">₹799</p><button onclick="addToCart('Denim Jeans',799)">Cart</button><button onclick="addToFavorites('Denim Jeans',799)">Fav</button><button onclick="orderItem('Denim Jeans',799)">Order</button></div>
+  <div class="product"><img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb"><h3>Leather Jacket</h3><p class="price">₹1499</p><button onclick="addToCart('Leather Jacket',1499)">Cart</button><button onclick="addToFavorites('Leather Jacket',1499)">Fav</button><button onclick="orderItem('Leather Jacket',1499)">Order</button></div>
+  <div class="product"><img src="https://images.unsplash.com/photo-1603252109303-2751441dd157"><h3>Casual Shirt</h3><p class="price">₹699</p><button onclick="addToCart('Casual Shirt',699)">Cart</button><button onclick="addToFavorites('Casual Shirt',699)">Fav</button><button onclick="orderItem('Casual Shirt',699)">Order</button></div>
+  <div class="product"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff"><h3>Sports Shoes</h3><p class="price">₹1999</p><button onclick="addToCart('Sports Shoes',1999)">Cart</button><button onclick="addToFavorites('Sports Shoes',1999)">Fav</button><button onclick="orderItem('Sports Shoes',1999)">Order</button></div>
+</section>
+
+<section><h2>🛒 Cart</h2><ul id="cart-items"></ul><h3>Total: ₹<span id="total">0</span></h3><button onclick="clearCart()">Clear Cart</button></section>
+<section><h2>❤️ Favorites</h2><ul id="favorite-items"></ul><button onclick="clearFavorites()">Clear Favorites</button></section>
+<section><h2>📦 Orders</h2><ul id="order-items"></ul><button onclick="clearOrders()">Clear Orders</button></section>
+
+<footer>© 2026 Fashion Hub</footer>
+
+<script>
+let total=0;
+window.onload=function(){loadCart();loadFavorites();loadOrders();};
+function addToCart(name,price){let cartItems=document.getElementById("cart-items");let li=document.createElement("li");li.textContent=name+" - ₹"+price;cartItems.appendChild(li);total+=price;document.getElementById("total").textContent=total;let cart=JSON.parse(localStorage.getItem("cart"))||[];cart.push({name,price});localStorage.setItem("cart",JSON.stringify(cart));localStorage.setItem("cartTotal",total);}
+function addToFavorites(name,price){let favItems=document.getElementById("favorite-items");let li=document.createElement("li");li.textContent=name+" - ₹"+price;favItems.appendChild(li);let favorites=JSON.parse(localStorage.getItem("favorites"))||[];favorites.push({name,price});localStorage.setItem("favorites",JSON.stringify(favorites));}
+function orderItem(name,price){let orderItems=document.getElementById("order-items");let li=document.createElement("li");li.textContent=name+" - ₹"+price;orderItems.appendChild(li);let orders=JSON.parse(localStorage.getItem("orders"))||[];orders.push({name,price});localStorage.setItem("orders",JSON.stringify(orders));}
+function loadCart(){let cart=JSON.parse(localStorage.getItem("cart"))||[];total=parseInt(localStorage.getItem("cartTotal"))||0;document.getElementById("total").textContent=total;let cartItems=document.getElementById("cart-items");cart.forEach(item=>{let li=document.createElement("li");li.textContent=item.name+" - ₹"+item.price;cartItems.appendChild(li);});}
+function loadFavorites(){let favorites=JSON.parse(localStorage.getItem("favorites"))||[];let favItems=document.getElementById("favorite-items");favorites.forEach(item=>{let li=document.createElement("li");li.textContent=item.name+" - ₹"+item.price;favItems.appendChild(li);});}
+function loadOrders(){let orders=JSON.parse(localStorage.getItem("orders"))||[];let orderItems=document.getElementById("order-items");orders.forEach(item=>{let li=document.createElement("li");li.textContent=item.name+" - ₹"+item.price;orderItems.appendChild(li);});}
+function clearCart(){localStorage.removeItem("cart");localStorage.removeItem("cartTotal");document.getElementById("cart-items").innerHTML="";document.getElementById("total").textContent=0;total=0;}
+function clearFavorites(){localStorage.removeItem("favorites");document.getElementById("favorite-items").innerHTML="";}
+function clearOrders(){localStorage.removeItem("orders");document.getElementById("order-items").innerHTML="";}
+document.getElementById("search").addEventListener("keyup",function(){let query=this.value.toLowerCase();document.querySelectorAll(".product").forEach(p=>{let name=p.querySelector("h3").textContent.toLowerCase();p.style.display=name.includes(query)?"block":"none";});});
+</script>
+</body>
+</html>
